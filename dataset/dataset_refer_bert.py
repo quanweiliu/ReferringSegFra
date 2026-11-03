@@ -4,17 +4,16 @@ import numpy as np
 import torch
 from torch.utils import data
 from PIL import Image
-# from refer import REFER
 from refer.refer import REFER
 from bert.tokenization_bert import BertTokenizer
 
 # import sys
 # sys.path.append('/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra')
+# from refer.refer import REFER
 # from bert.tokenization_bert import BertTokenizer
 # from args import get_parser
 # from utils import transforms
 
-# from args import get_parser
 
 def add_random_boxes(img, min_num=20, max_num=60, size=32):
     ''''
@@ -184,22 +183,23 @@ class ReferDataset(data.Dataset):
         return img, target, tensor_embeddings, attention_mask
 
 
-# if __name__ == "__main__":
+if __name__ == "__main__":
 
-#     # Dataset configuration initialization
-#     parser = get_parser()
-#     args = parser.parse_args()
-#     transform = transforms.get_transform(args=args)
+    # Dataset configuration initialization
+    parser = get_parser()
+    args = parser.parse_args()
+    args.dataset = 'rrsisd'
+    transform = transforms.get_transform(args=args)
 
-#     # dataset = ReferDataset(args, split='train', image_transforms=transform, eval_mode=False)
-#     dataset = ReferDataset(args, split='test', image_transforms=transform, eval_mode=True)
-#     print(len(dataset))  # 12181 / 1740  / 3481
-#     for i in range(100):
-#         img, target, tensor_embeddings, attention_mask = dataset[i]
+    dataset = ReferDataset(args, split='train', image_transforms=transform, eval_mode=False)
+    # dataset = ReferDataset(args, split='test', image_transforms=transform, eval_mode=True)
+    print(len(dataset))  # 12181 / 1740  / 3481
+    for i in range(100):
+        img, target, tensor_embeddings, attention_mask = dataset[i]
 
-#         # train [3, 480, 480] [480, 480] [1, 20] [1, 20]
-#         # test [3, 480, 480] [480, 480] [1, 20, 1] [1, 20, 1]
-#         # print(img.shape, target.shape, tensor_embeddings.shape, attention_mask.shape)
+        # train [3, 480, 480] [480, 480] [1, 20] [1, 20]
+        # test [3, 480, 480] [480, 480] [1, 20, 1] [1, 20, 1]
+        print(img.shape, target.shape, tensor_embeddings.shape, attention_mask.shape)
 
 
 

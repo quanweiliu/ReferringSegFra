@@ -113,9 +113,9 @@ def evaluate(model, data_loader, bert_model, logger, args):
 def main(args):
     # device = torch.device(args.device)
     dataset_test, _ = get_dataset(
-                                  args.split, 
+                                  args.split,
                                 #   'val',
-                                  transforms.get_transform(args=args), 
+                                  transforms.get_transform(args=args),
                                   args)
 
     test_sampler = data.SequentialSampler(dataset_test)
@@ -192,90 +192,13 @@ if __name__ == "__main__":
     # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/RefSegRS_0417-1323-rrsis'
 
 
-    # complex version
-    # args.model = 'lavt'
-    # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_complex/VaiRef_0417-2155-lavt'
-    # args.model = 'lavt_one'
-    # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_complex/VaiRef_0418-2304-lavt_one'
-    # args.model = 'rmsin'
-    # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_complex/VaiRef_0418-1503-rmsin'
-    # args.model = 'rrsis'
-    # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_complex/VaiRef_0418-1046-rrsis'
-    # args.model = 'rrsis_one'
-    # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_complex/VaiRef_0418-2354-rrsis_one'
-
-
-    # # standard version
-    # args.model = 'lavt'
-    # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_standard/VaiRef_0417-1842-lavt' 
-    # args.model = 'lavt_one'
-    # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_standard/VaiRef_0419-0945-lavt_one'
-    # args.model = 'rmsin'
-    # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_standard/VaiRef_0417-2316-rmsin'
-    # # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_standard/VaiRef_0503-1457-rmsin'
-    # args.model = 'rrsis'
-    # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_standard/VaiRef_0419-0943-rrsis'
-    # args.model = 'rrsis_one'
-    # model_path = '/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_standard/VaiRef_0418-1402-rrsis_one'
-
-
-    # simple version
-    # args.model = 'lavt'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_simple/VaiRef_0501-1658-lavt"
-    # args.model = 'lavt_one'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_simple/VaiRef_0427-2315-lavt_one"
-    # args.model = 'rmsin'
-    ############## model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_simple/VaiRef_0427-1553-rmsin"
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_simple/VaiRef_0502-2219-rmsin"
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_simple/VaiRef_0522-0039-rmsin"
-    # args.model = 'rrsis'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_simple/VaiRef_0428-1421-rrsis"
-    # args.model = 'rrsis_one'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_simple/VaiRef_0429-1102-rrsis_one"
-
-
-    # concept version
-    # args.model = 'rmsin'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0505-0900-rmsin"
-    # args.model = 'lavt_one'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0505-1623-lavt_one"
-    # args.model = 'rrsis_one'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_concept/VaiRef_0506-0029-rrsis_one"
-
-    # ss concept version
-    # args.model = 'rmsin'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0519-0040-rmsin"
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0526-1218-rmsin"
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0526-2208-rmsinf"
-    # args.model = 'lavt_one'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0519-2159-lavt_one"
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0528-1248-lavt_one"
-    # args.model = 'rrsis_one'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0517-2220-rrsis_one"
-
-
-    # ss standard version
-    # args.model = 'rmsin'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0522-2319-rmsin"
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0529-0940-rmsin"
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0529-1320-rmsinf"
-    args.model = 'lavt_one'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_standard/VaiRef_0524-0003-lavt_one"
-    model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0530-1117-lavt_onef"
-    # args.model = 'rrsis_one'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0523-1320-rrsis_one"
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0528-1807-rrsis_one"
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0529-1717-rrsis_onef"
-
-
-
     # mix
     args.model = 'rrsis_one'
-    model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0530-0021-rrsis_one_mix"
+    model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_mix/VaiRef_0530-0021-rrsis_one_mix"
     # args.model = 'lavt_one'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0602-1029-lavt_one_mix"
+    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_mix/VaiRef_0602-1029-lavt_one_mix"
     # args.model = 'rmsin'
-    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/VaiRef_0603-1041-rmsin_mix"
+    # model_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints_mix/VaiRef_0603-1041-rmsin_mix"
 
     # args.output_dir = os.path.split(model_path)[0]
     with open(os.path.join(model_path, 'args.json'), 'r') as f:
@@ -283,8 +206,8 @@ if __name__ == "__main__":
     args = Namespace(**arguments)
     args.resume = os.path.join(model_path, 'model_best_' + args.model + '.pth')
     args.VaiRef_version = 'simple' # simple, standard or complex, concept
-    # args.dataset = 'VaiRef'
-    args.dataset = 'PotsRef'
+    args.dataset = 'VaiRef'
+    # args.dataset = 'PotsRef'
     args.split = 'test'
     # args.split = 'val'
     # logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s') 输出模式

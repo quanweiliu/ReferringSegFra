@@ -77,8 +77,8 @@ def extract_binary_masks(mask_dir, output_root):
             # 统计像素点，如果该类像素占比超过 0.1%，则保存并记录
             if np.count_nonzero(binary_mask) > (img_h * img_w * 0.001):
                 count_index += 1
-                # sub_save_path = os.path.join(root_save_path, cls_name, output_filename)
-                # cv2.imwrite(sub_save_path, binary_mask)
+                sub_save_path = os.path.join(root_save_path, cls_name, output_filename)
+                cv2.imwrite(sub_save_path, binary_mask)
                 present_classes.append(cls_name)
         
         metadata[filename] = present_classes
@@ -232,7 +232,8 @@ def get_natural_name(cls_name, m, all_m):
 
         # --- 逻辑 2：块状形状 (可能是停车场或硬地) ---
         if r > 0.2 and r < 0.5 and sol < 0.7:
-            return "road intersection", 0.90
+            return "road", 0.70
+            # return "road intersection", 0.90
 
         # if r >= 0.5:
         #     return "paved plaza", 0.90
@@ -582,23 +583,33 @@ def prepare_gemini_inputs(input_json_path, output_root):
     print(f"已生成 {len(final_prompts)} 条待润色数据。")
 
 
-# 提取二值 Mask
-extract_binary_masks('/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef/masks', \
-                     '/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef')
+
+if __name__ == "__main__":
+    # output_root = "/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef_v2"
+    output_root = "/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef_v2"
+    # 提取二值 Mask
+    extract_binary_masks(os.path.join(output_root, "masks"), 
+                         output_root)
+    # 加厚加厚的脚本
+    enrich_metadata(os.path.join(output_root, "binary_masks"), 
+                    output_root)
+    # 运行属性映射与预处理脚本
+    prepare_gemini_inputs(os.path.join(output_root, "enriched_metadata.json"), 
+                    output_root)
+
+# # 提取二值 Mask
+# extract_binary_masks('/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef_v2/masks', \
+#                      '/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef_v2/binary_masks')
 
 
-# # 加厚加厚的脚本
-enrich_metadata('/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef/binary_masks', \
-                '/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef')
+# # # 加厚加厚的脚本
+# enrich_metadata('/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef_v2/binary_masks', \
+#                 '/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef_v2')
 
 
-# # 运行属性映射与预处理脚本
-prepare_gemini_inputs('/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef/enriched_metadata.json', \
-                   '/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef')
+# # # 运行属性映射与预处理脚本
+# prepare_gemini_inputs('/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef_v2/enriched_metadata.json', \
+#                    '/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef_v2')
 
 
 # 特殊关注的 mask： val_95 / val_212  / val_364
-# output json files: 
-# patch_metadata.json
-# enriched_metadata.json
-# gemini_batch_input.json

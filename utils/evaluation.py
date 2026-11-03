@@ -75,3 +75,39 @@ def evaluate(model, data_loader, bert_model, criterion, IoU, metric_format, logg
     if args.local_rank == 0:
         logger.info(results_str)
     return 100 * iou, 100 * cum_I / cum_U
+
+
+
+class SegmentationMetrics:
+    """Query-mean IoU/Dice and pixel-aggregated IoU, reported in percent."""
+    def __init__(self):
+        self.count = 0
+        self.intersection = self.union = self.iou = self.dice = 0.0
+        self.correct = np.zeros(5, dtype=np.int64)
+
+    def update(self, prediction, target):
+        valid = target != 255
+        foreground = (prediction == 1) & valid
+        truth = (target == 1) & valid
+        axes = tuple(range(1, target.ndim))
+        intersections = (foreground & truth).sum(axes).cpu().tolist()
+        unions = (foreground | truth).sum(axes).cpu().tolist()
+        for intersection, union in zip(intersections, unions):
+            iou = intersection / union if union else 1.0
+            dice = 2 * intersection / (intersection + union) if union else 1.0
+            self.count += 1
+            self.intersection += intersection
+            self.union += union
+            self.iou += iou
+            self.dice += dice
+            self.correct += np.asarray([iou >= threshold for threshold in (.5, .6, .7, .8, .9)])
+
+    def compute(self):
+        if not self.count:
+            raise ValueError("Cannot evaluate an empty split")
+        return dict(queries=self.count, mIoU=100 * self.iou / self.count,
+                    oIoU=100 * self.intersection / self.union if self.union else 100.0,
+                    Dice=100 * self.dice / self.count,
+                    **{f"Pr@{threshold:.1f}": 100 * correct / self.count
+                       for threshold, correct in zip((.5, .6, .7, .8, .9), self.correct)})
+

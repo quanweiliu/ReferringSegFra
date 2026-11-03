@@ -1,4 +1,5 @@
 import torch
+from torch import nn
 import torch.nn.functional as F
 
 
@@ -61,3 +62,28 @@ class MixLoss():
         dice_loss = self.dice_loss(pred, targ)
         ce_loss = self.ce_loss(pred, targ)
         return (1 - self.weight) * ce_loss + self.weight * dice_loss
+
+
+class MaskedMixLoss(nn.Module):
+    """Weighted CE + mean Dice; 255 contributes neither loss nor gradients."""
+    def __init__(self, dice_weight=0.1):
+        super().__init__()
+        self.register_buffer("class_weights", torch.tensor([0.9, 1.1]))
+        self.dice_weight = dice_weight
+
+    def forward(self, logits, target, reduction="mean"):
+        valid = target != 255
+        safe = target.masked_fill(~valid, 0)
+        ce = F.cross_entropy(logits, target, weight=self.class_weights,
+                             ignore_index=255, reduction="none").flatten(1).sum(1)
+        denominator = (self.class_weights[safe] * valid).flatten(1).sum(1).clamp_min(1)
+        ce = ce / denominator
+        truth = F.one_hot(safe, 2).permute(0, 3, 1, 2).to(logits.dtype)
+        valid = valid[:, None]
+        probability = logits.softmax(1) * valid
+        truth = truth * valid
+        intersection = (probability * truth).sum((2, 3))
+        union = (probability + truth).sum((2, 3))
+        dice = (1 - (2 * intersection + 1e-6) / (union + 1e-6)).mean(1)
+        loss = (1 - self.dice_weight) * ce + self.dice_weight * dice
+        return loss if reduction == "none" else loss.mean()

@@ -7,7 +7,6 @@ from pathlib import Path
 from PIL import Image
 from bert.tokenization_bert import BertTokenizer
 
-
 # import sys
 # sys.path.append('/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra')
 # from bert.tokenization_bert import BertTokenizer
@@ -17,7 +16,6 @@ from bert.tokenization_bert import BertTokenizer
 # Dataset configuration initialization
 data_root = "/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef/"
 # data_root = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/assets/"
-
 
 suffix = {
     "Impervious_surface": "0",
@@ -198,6 +196,7 @@ if __name__ == "__main__":
     # Dataset configuration initialization
     parser = get_parser()
     args = parser.parse_args()
+    args.dataset = 'VaiRef'
     transform = transforms.get_transform(args=args)
 
     dataset = ReferDataset(args, 

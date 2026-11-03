@@ -8,7 +8,7 @@ def get_parser():
                         help='if true, set amsgrad to True in an Adam or AdamW optimizer.')
     parser.add_argument('-b', '--batch-size', default=8, type=int)
     parser.add_argument('--bert_tokenizer', default='bert-base-uncased', help='BERT tokenizer')
-    parser.add_argument('--dataset', default='VaiRef', help='refcoco, refcoco+, refcocog, rrsisd, RefSegRS, or VaiRef')
+    parser.add_argument('--dataset', default='rrsisd', help='refcoco, refcoco+, refcocog, rrsisd, RefSegRS, or VaiRef')
     parser.add_argument('--VaiRef_version', default='standard', help='mix, concept, simple, standard or complex version of the VaiRef dataset')
     parser.add_argument('--ddp_trained_weights', action='store_true',
                         help='Only needs specified when testing,'
@@ -49,8 +49,7 @@ def get_parser():
     parser.add_argument('--output-dir', default='./checkpoints', help='path where to save checkpoint weights')
     # parser.add_argument('--resume', default='/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/checkpoints/LAVT/model_best_lavt.pth', \
     #                     help='resume from checkpoint')
-    parser.add_argument('--resume', default='', \
-                        help='resume from checkpoint')
+    parser.add_argument('--resume', default='', help='resume from checkpoint')
     parser.add_argument('--do-label', action='store_true', help='Generate and save pseudo labels instead of evaluating')
     parser.add_argument('--pseudo-dir', default='', help='Directory to save pseudo label images')
     parser.add_argument('--refer_data_root', default='', help='REFER dataset root directory')
