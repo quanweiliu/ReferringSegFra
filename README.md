@@ -1,109 +1,194 @@
 # Referring segmentation framework
 
-
 ## Summary
-| Code     |Backbone  | Paper |  Journal |  Year | 
+
+| Code     |Backbone  | Paper |  Venue |  Year |
 | ----------- | ----------- | ----------- |----------- |----------- |
-| [LAVT](https://github.com/yz93/LAVT-RIS)     | Swin+Bert | [LAVT: Language-Aware Vision Transformer for Referring Image Segmentation](https://openaccess.thecvf.com/content/CVPR2022/html/Yang_LAVT_Language-Aware_Vision_Transformer_for_Referring_Image_Segmentation_CVPR_2022_paper.html)       | CVPR       | 2022       | 
-| [RRSIS](https://gitlab.lrz.de/ai4eo/reasoning/rrsis)     | Swin+Bert | [RRSIS: Referring Remote Sensing  Image Segmentation](https://ieeexplore.ieee.org/abstract/document/10458079/)       | TGRS       | 2024       | 
-| [RMSIN](https://github.com/Lsan2401/RMSIN)     | Swin+Bert | [Rotated Multi-Scale Interaction Network for Referring Remote Sensing Image Segmentation](https://openaccess.thecvf.com/content/CVPR2024/html/Liu_Rotated_Multi-Scale_Interaction_Network_for_Referring_Remote_Sensing_Image_Segmentation_CVPR_2024_paper.html)       | CVPR       | 2024       | 
+| [CRIS](https://github.com/DerrickWang005/CRIS.pytorch)     | ResNet+CLIP | [CRIS: CLIP-Driven Referring Image Segmentation](https://arxiv.org/abs/2111.15174)       | CVPR       | 2022       |
+| [ETRIS](https://github.com/kkakkkka/ETRIS)     | ResNet/ViT+CLIP | [Bridging Vision and Language Encoders: Parameter-Efficient Tuning for Referring Image Segmentation](https://openaccess.thecvf.com/content/ICCV2023/html/Xu_Bridging_Vision_and_Language_Encoders_Parameter-Efficient_Tuning_for_Referring_Image_ICCV_2023_paper.html)       | ICCV       | 2023       |
+| [DETRIS](https://github.com/jiaqihuang01/DETRIS)     | DINOv2+CLIP | [Densely Connected Parameter-Efficient Tuning for Referring Image Segmentation](https://arxiv.org/abs/2501.08580)       | AAAI       | 2025       |
+| [LAVT](https://github.com/yz93/LAVT-RIS)     | Swin+BERT | [LAVT: Language-Aware Vision Transformer for Referring Image Segmentation](https://openaccess.thecvf.com/content/CVPR2022/html/Yang_LAVT_Language-Aware_Vision_Transformer_for_Referring_Image_Segmentation_CVPR_2022_paper.html)       | CVPR       | 2022       |
+| [LGCE](https://gitlab.lrz.de/ai4eo/reasoning/rrsis)     | Swin+BERT | [RRSIS: Referring Remote Sensing Image Segmentation](https://ieeexplore.ieee.org/abstract/document/10458079/)       | TGRS       | 2024       |
+| [RMSIN](https://github.com/Lsan2401/RMSIN)     | Swin+BERT | [Rotated Multi-Scale Interaction Network for Referring Remote Sensing Image Segmentation](https://openaccess.thecvf.com/content/CVPR2024/html/Liu_Rotated_Multi-Scale_Interaction_Network_for_Referring_Remote_Sensing_Image_Segmentation_CVPR_2024_paper.html)       | CVPR       | 2024       |
 
-This repository provides the a collection of implementations for refering segmentation. I hopt it could be a good start for this task. 
+This repository provides a collection of implementations for referring image segmentation. I hope it can be a useful starting point for this task.
 
-The original rely on mmcv and mmsegmentation. I found they are unnecessary, so I remove all of them and keep this version simple. I hope this version of the code will work in the latest python and pytorch environment.
+The original code relies on MMCV and MMSegmentation. This version removes those dependencies from the model code to keep the framework simple.
 
-I ran the code to make sure the model achieve the little difference results comparing to original resutls.
-
+The implementations have been used in local experiments. Results depend on the dataset and training configuration.
 
 ## Files
-Code in this repository is written using [PyTorch](https://pytorch.org/) and is organized in the following way (assuming the working directory is the root directory of this repository):
-* `./lib` contains files implementing the main network.
-    * Inside `./lib`, `_utils.py` defines the highest-level model, which incorporates the backbone network, defined in `backbone.py` and the simple mask decoder defined in `mask_predictor.py`. `segmentation.py` provides the model interface and initialization functions.
-* `./bert` contains files migrated from [Hugging Face Transformers v3.0.2](https://huggingface.co/transformers/v3.0.2/quicktour.html), which implement the BERT language model.
-We used Transformers v3.0.2 during development but it had a bug that would appear when using `DistributedDataParallel`. Therefore we maintain a copy of the relevant source files in this repository. This way, the bug is fixed and code in this repository is self-contained.
-* `./args.py` defines all of the hyper-parameters in the framework.
-* `./train.py` is invoked to train the model on multiple GPU.
-* `./test.py` is invoked to run inference on the evaluation subsets after training.
-* `./test_label.py` is invoked to labeling on the evaluation subsets after training.
-* ` visulization_infer.py` is the result visulization tool.
-* `./refer` contains data pre-processing code and is also where data should be placed, including the images and all annotations.
-It is cloned from [refer](https://github.com/lichengunc/refer). 
-* `./dataset` is where the dataset class is defined, which support mutliple data formats.
-* `./utils` defines functions that track training statistics and setup
-    * Inside `./patchify_ISPRS.py` defines how crop a full-size remote sensing image into traditional standard input.
-    * `./binary_mask.py` defines how to transfer the semantic segmentation mask into referring mask.
-    * `./generate_text.py` defines how to translate referring mask into text. 
-    * `./loss.py` defines loss functions
 
-functions for `DistributedDataParallel`.
+| Path | Purpose |
+| --- | --- |
+| `lib/` | LAVT, LGCE/RRSIS, RMSIN, ETRIS, DETRIS and CRIS models |
+| `bert/` | Vendored BERT implementation |
+| `dataset/` | VPRef and legacy dataset loaders |
+| `train.py`, `train_ss.py`, `train_mix.py` | Training workflows for `VaihingenRef_v2` and `PotsdamRef_v2` |
+| `test.py`, `test_labelling.py` | Evaluation and label generation for `VaihingenRef_v2` and `PotsdamRef_v2` |
+| `train_data2.py` | VPRef training, per-epoch validation and training resume |
+| `test_data2.py` | VPRef evaluation and prediction export |
+| `utils/extent_common.py` | Shared model configuration and checkpoint handling |
+| `pretrained_weights/` | Local pretrained backbones and tokenizers |
+| `checkpoints/` | Training runs and evaluation outputs |
 
+Choose the entrypoints for the dataset family:
 
-## Setting Up and Usage
+| Dataset directories under `DatasetMMF/` | Training | Evaluation / labeling |
+| --- | --- | --- |
+| `VaihingenRef_v2`, `PotsdamRef_v2` | `train.py`, `train_ss.py`, `train_mix.py` | `test.py`, `test_labelling.py` |
+| `VPRef_Vaihingen_v08`, `VPRef_Potsdam_v08` | `train_data2.py` | `test_data2.py` |
 
+For the v2 datasets, select `--dataset VaiRef` or `--dataset PotsRef` and
+check the dataset paths and experiment settings in the loaders and entrypoints;
+some still contain paths to the older `VaihingenRef` / `PotsdamRef` directories.
+The commands below describe the VPRef JSONL workflow using
+`train_data2.py` and `test_data2.py`.
 
-Weights are needed for training to initialize the model.
+## Setup
 
-1. Download pre-trained classification weights of the [ Swin Transformer](https://github.com/microsoft/Swin-Transformer), i.e. [swin_base_patch4_window12_384_22k](https://github.com/SwinTransformer/storage/releases/download/v1.0.0/swin_base_patch4_window12_384_22k.pth)
-and put the `pth` file in `./swin`.
-2. Download [bert weights](https://huggingface.co/google-bert/bert-base-uncased/tree/main),**config.json, pytorch_model.bin, tokenizer_config.json, vocab.txt** 
-and put these files in `./bert-base-uncased`.
+Validated locally with Python 3.10, PyTorch 2.7.1 and torchvision 0.22.1.
+Install a matching PyTorch/torchvision pair for your CUDA environment, then:
 
-3. Download our dataset.
-4. Copy all the downloaded files to `./data/`. The dataset folder should be like this:
-```
-$DATA_PATH
-├── rrsisd
-│   ├── refs(unc).p
-│   ├── instances.json
-└── images
-    └── rrsisd
-        ├── JPEGImages
-        ├── ann_split
-
-├── RefSegRS
-│   ├── images
-│   ├── masks
-    └── output_phrase_test.txt
-    └── output_phrase_train.txt
-    └── output_phrase_val.txt
-
+```bash
+pip install numpy pillow timm einops tokenizers ftfy regex requests filelock tqdm wandb
 ```
 
-5. In the `args.py` file, revise the following path:
-    1. ck_bert: bert weights
-    2. pretrained_swin_weights: swin transformer weights
-    3. refer_data_root: dataset path
-    4. output-dir: output weights path
-    5. resume: resume weights path
-    Becasue I fix the data root in `dataset`, you should go to `dataset_refer_bert.py`, `ISPRS_refer_bert.py` or `RefSegRS_refer_bert.py` to modify the dataset root.
+These packages cover the VPRef workflow. Legacy loaders may additionally need
+OpenCV, pycocotools or other dataset-specific packages; `requirements.txt`
+contains historical dependency pins.
 
-6. Modify `./train.py` wandb api key, use your own wandb, if you don't wnat rely on wandb, you also can remove it.
+Place the required weights under `pretrained_weights/`:
 
+| Model family | Required files, relative to `pretrained_weights/` |
+| --- | --- |
+| LAVT, LGCE/RRSIS, RMSIN | `swin/swin_base_patch4_window12_384_22k.pth`; `bert-base-uncased/` containing `config.json`, `pytorch_model.bin`, `tokenizer_config.json` and `vocab.txt` |
+| ETRIS | CLIP TorchScript `RN50.pt`, `RN101.pt` or `ViT-B-16.pt`, matching the selected backbone |
+| CRIS | CLIP TorchScript `RN50.pt` or `RN101.pt`, matching the selected backbone |
+| DETRIS | `ViT-B-16.pt` plus `dinov2_vitb14_reg4_pretrain.pth` (Base) or `dinov2_vitl14_reg4_pretrain.pth` (Large) |
 
-## Datasets
-- RRSIS-D: It can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1Xqi3Am2Vgm4a5tHqiV9tfaqKNovcuK3A?usp=sharing) or [Baidu Netdisk](https://pan.baidu.com/s/1yZatV2w_bSXIP9QBv2lCrA?pwd=sjoe) (access code: sjoe).
+Weight files are selected automatically for CLIP-based models. Override paths
+with `--clip-pretrain`, `--dino-pretrain`, `--ck_bert`, `--bert_tokenizer` or
+`--pretrained_swin_weights` as appropriate. xFormers is optional for DETRIS.
 
+## Data
 
-## Dependency
+VPRef packages contain `train.jsonl`, `val.jsonl`, `test.jsonl` and the image,
+union-mask and ignore-mask assets referenced by those manifests. Paths in each
+manifest are relative to the package root. Ignore pixels do not contribute to
+the loss or evaluation metrics.
 
-We test our code on the python 3.10 and pytorch 3.71. But we think it can be run in most of environments. Because we have removed most of the special dependencies.
+Set both `--data-dir` and `--domain` when selecting a package:
 
-Other libraries
-- pip install notebook matplotlib pandas scikit-learn scikit-image spectral h5py tqdm seaborn
-- pip install tokenizers timm thop einops wandb
+| Package | Domain |
+| --- | --- |
+| `VPRef_Vaihingen_v07` / `VPRef_Vaihingen_v08` | `Vaihingen` |
+| `VPRef_Potsdam_v08` | `Potsdam` |
+
+The default package is `DatasetMMF/VPRef_Vaihingen_v08` alongside the
+`Referring_Segmentation` directory. ETRIS, DETRIS and CRIS currently support
+VPRef only. Swin/BERT training also has loaders for `rrsisd`, `RefSegRS`,
+`VaiRef` and `PotsRef`; check the paths in their `dataset/` modules.
+`test_data2.py` evaluates VPRef packages only.
+
+RRSIS-D is available from the original project's
+[Google Drive](https://drive.google.com/drive/folders/1Xqi3Am2Vgm4a5tHqiV9tfaqKNovcuK3A?usp=sharing)
+or [Baidu Netdisk](https://pan.baidu.com/s/1yZatV2w_bSXIP9QBv2lCrA?pwd=sjoe)
+(code: `sjoe`).
 
 ## Training
-We use DistributedDataParallel from PyTorch for training. To run on 4 GPUs (with IDs 0, 1, 2, and 3) on a single node:
-```shell
-CUDA_VISIBLE_DEVICES=0,1 python -m torch.distributed.launch --nproc_per_node 2 --master_port 12345 train.py --dataset rrsisd --model_id RMSIN --epochs 40 --img_size 480 
 
-CUDA_VISIBLE_DEVICES=0,1 python -m torch.distributed.launch --nproc_per_node 2 --master_port 12345 train.py
+Run commands from the repository root. The supported `--model` values and
+model-specific defaults are:
+
+| Model | Architecture option | Input size | Epochs |
+| --- | --- | --- | --- |
+| `lavt_one`, `rmsin`, `rrsis_one` | `--swin_type base` | 480 | 20 |
+| `etris` | `--etris-backbone RN50` (`RN101`, `ViT-B-16` also supported) | 480 | 20 |
+| `detris` | `--detris-variant base` / `large` | 448 | 65 / 50 |
+| `cris` | `--cris-backbone RN50` (`RN101` also supported) | 480 | 50 |
+
+Single GPU (explicitly training for 50 epochs):
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python train_data2.py \
+  --model lavt_one --batch-size 8 --epochs 50 \
+  --data-dir /path/to/VPRef_Vaihingen_v08 --domain Vaihingen
 ```
+
+Two GPUs with DDP; `--batch-size` is **per GPU**:
+
+```bash
+CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2.py \
+  --model cris --cris-backbone RN50 --batch-size 4 \
+  --data-dir /path/to/VPRef_Vaihingen_v08 --domain Vaihingen
+```
+
+Replace `--model` and its architecture option to train another model. For
+Potsdam, use its package path with `--domain Potsdam`. Input sizes must be
+divisible by 32 for CRIS/ETRIS ResNet, 16 for ETRIS ViT, and 14 for DETRIS.
+CRIS single-GPU training requires batch size at least 2.
+
+BERT text length uses `--max-tokens`; CLIP models use `--etris-word-len`,
+`--detris-word-len` or `--cris-word-len` (default 64). Tokenization and image
+normalization are selected by the model. Rotation augmentation is opt-in through
+`--rotation-degrees`, using matching VPRef query texts. Model-specific optimizer
+and scheduler options are listed by `python train_data2.py --help`.
+
+Each invocation creates a run under `checkpoints/<dataset>_<model>_<timestamp>/`
+with `args.json`, logs, `metrics.jsonl`, `model_last.pth` and `model_best.pth`.
+The best checkpoint is selected by validation oIoU. Add `--wandb` to enable W&B
+logging after signing in with `wandb login`.
+
+Resume with the same model, backbone, input size, text length and training
+settings; `--epochs` is the total target epoch count:
+
+```bash
+python train_data2.py --model cris --cris-backbone RN50 --batch-size 4 \
+  --data-dir /path/to/VPRef_Vaihingen_v08 --domain Vaihingen \
+  --resume checkpoints/RUN/model_last.pth --epochs 60
+```
+
+`--resume` restores model, optimizer, scheduler and epoch. For model-only
+initialization, use `--etris-init`, `--detris-init` or `--cris-init` instead.
 
 ## Testing
-```shell
-python test.py --swin_type base --dataset rrsisd --resume ./your_checkpoints_path --split val --workers 4 --window12 --img_size 480
+
+Evaluate any of the six models by passing its training run directory:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python test_data2.py \
+  --path checkpoints/RUN --split test --batch-size 4 \
+  --data-dir /path/to/VPRef_Vaihingen_v08 --domain Vaihingen
 ```
 
+To evaluate the same checkpoint on Potsdam:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python test_data2.py \
+  --path checkpoints/RUN --split test --batch-size 4 \
+  --data-dir /path/to/VPRef_Potsdam_v08 --domain Potsdam \
+  --no-save-predictions
+```
+
+The script loads `RUN/model_best.pth` and restores the saved model settings;
+explicit CLI options override data selection. Use `--split val` for validation,
+`--limit 2` for a small smoke run, or `--no-save-predictions` for metrics only.
+
+Results go to `RUN/evaluation/<split>/`. This directory must be empty before a
+new evaluation, including when switching datasets. Outputs include
+`summary.json`, `queries.jsonl`, run metadata, `results.log` and, by default,
+`predictions/<sample_id>__r000.png`.
+
+`summary.json` reports overall and grouped metrics: gIoU is mean query IoU;
+cIoU is aggregate intersection over union. Test metrics use fractions in [0, 1],
+whereas training logs use percentages. Predictions are binary 0/255 PNGs at
+native image resolution, with threshold 0.5 by default. Native-grid test scores
+can differ from training-time validation on resized labels.
+
 ## Acknowledgements
-The code mainly is built on [LAVT](https://github.com/yz93/LAVT-RIS) and [RMSIN](https://github.com/Lsan2401/RMSIN). We'd like to thank the authors for open sourcing their project.
+
+Thanks to the authors of the projects linked in the Summary. Migrated
+[ETRIS](lib/ETRIS/LICENSE), [DETRIS](lib/DETRIS/LICENSE) and
+[CRIS](lib/CRIS/LICENSE) code retains its MIT licenses; bundled
+[DINOv2](lib/DETRIS/dinov2/LICENSE) code retains its Apache 2.0 license.

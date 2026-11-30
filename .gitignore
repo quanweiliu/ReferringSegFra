@@ -128,13 +128,7 @@ dmypy.json
 weights/
 pretrained_weights/
 checkpoints/
-checkpoints_mix/
-checkpoints_old/
-checkpoints_simple/
-checkpoints_complex/
-checkpoints_concept/
-checkpoints_standard/
-checkpoints_ssv_concept/
+tests/
 sam3_logs/
 
 # Data files
@@ -161,7 +155,8 @@ Thumbs.db
 *.vocab
 wandb/
 
-
+figure_pdf.py
+figure_spectral_values_distribution.py
 *.ipynb
 generate_sta_complex.py
 generate_simple_concept.py

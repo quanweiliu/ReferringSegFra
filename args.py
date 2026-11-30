@@ -28,7 +28,7 @@ def get_parser():
                         help='model to train or test')
     parser.add_argument('--pin_mem', action='store_true',
                         help='If true, pin memory when using the data loader.')
-    parser.add_argument('--print-freq', default=50, type=int, help='print frequency')
+    parser.add_argument('--print-freq', default=200, type=int, help='print frequency')
     parser.add_argument('--split', default='test', help='only used when testing')
     parser.add_argument('--splitBy', default='unc', help='change to umd or google when the datasset is G-Ref (RefCOCOg)')
     parser.add_argument('--swin_type', default='base',

@@ -100,14 +100,14 @@ def plot_vrsbench_style_pdf(sentence_lengths, save_path="sentence_length_pdf.pdf
 if __name__ == "__main__":
     
     # 替换为你实际的单文件路径
-    # target_file = "/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef/output_phrase_train_simple.txt"
-    # target_file = "/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef/output_phrase_train_standard.txt"
-    # target_file = "/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef/output_phrase_train_complex.txt"
+    target_file = "/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef/output_phrase_train_simple.txt"
+    target_file = "/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef/output_phrase_train_standard.txt"
+    target_file = "/home/icclab/Documents/lqw/DatasetMMF/VaihingenRef/output_phrase_train_complex.txt"
 
 
     # target_file = "/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef/output_phrase_test_simple.txt"
-    # target_file = "/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef/output_phrase_test_standard.txt"
-    target_file = "/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef/output_phrase_test_complex.txt"
+    target_file = "/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef/output_phrase_test_standard.txt"
+    # target_file = "/home/icclab/Documents/lqw/DatasetMMF/PotsdamRef/output_phrase_test_complex.txt"
     
     # 1. 统计单个文件
     lengths, vocab = analyze_single_file(target_file)
@@ -116,5 +116,5 @@ if __name__ == "__main__":
     # lengths = lengths1 + lengths2
     
     # 2. 仿照 VRSBench 绘图（你可以保存为 .pdf 矢量图，方便直接放进 LaTeX 论文中）
-    output_pdf_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/assets/output_phrase_test_complex.png"
+    output_pdf_path = "/home/icclab/Documents/lqw/Referring_Segmentation/ReferringSegFra/assets/output_phrase_test_standard.png"
     plot_vrsbench_style_pdf(lengths, save_path=output_pdf_path)
