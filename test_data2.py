@@ -3,7 +3,7 @@
 Run from the repository root:
   python test_data2.py --path checkpoints/RUN --split test
   python test_data2.py --path checkpoints/RUN --split val --no-save-predictions
-  python test_data2.py --path checkpoints/RUN --split test --data-dir /path/to/VPRef_Potsdam_v08 --domain Potsdam --no-save-predictions
+  python test_data2.py --path checkpoints/RUN --split test --data-dir /path/to/VPRef_Potsdam_v2 --domain Potsdam --no-save-predictions
 
 Loads <path>/model_best.pth and writes reports to <path>/evaluation/<split>/.
 Predictions are native-size binary masks named <sample_id>__r000.png.

@@ -24,8 +24,8 @@ The implementations have been used in local experiments. Results depend on the d
 | `lib/` | LAVT, LGCE/RRSIS, RMSIN, ETRIS, DETRIS and CRIS models |
 | `bert/` | Vendored BERT implementation |
 | `dataset/` | VPRef and legacy dataset loaders |
-| `train.py`, `train_ss.py`, `train_mix.py` | Training workflows for `VaihingenRef_v2` and `PotsdamRef_v2` |
-| `test.py`, `test_labelling.py` | Evaluation and label generation for `VaihingenRef_v2` and `PotsdamRef_v2` |
+| `train.py`, `train_ss.py`, `train_mix.py` | Training workflows for `VPRef_VaihingenRef` and `VPRef_PotsdamRef` |
+| `test.py`, `test_labelling.py` | Evaluation and label generation for `VPRef_VaihingenRef` and `VPRef_PotsdamRef` |
 | `train_data2.py` | VPRef training, per-epoch validation and training resume |
 | `test_data2.py` | VPRef evaluation and prediction export |
 | `utils/extent_common.py` | Shared model configuration and checkpoint handling |
@@ -36,12 +36,13 @@ Choose the entrypoints for the dataset family:
 
 | Dataset directories under `DatasetMMF/` | Training | Evaluation / labeling |
 | --- | --- | --- |
-| `VaihingenRef_v2`, `PotsdamRef_v2` | `train.py`, `train_ss.py`, `train_mix.py` | `test.py`, `test_labelling.py` |
-| `VPRef_Vaihingen_v08`, `VPRef_Potsdam_v08` | `train_data2.py` | `test_data2.py` |
+| `VPRef_VaihingenRef`, `VPRef_PotsdamRef` | `train.py`, `train_ss.py`, `train_mix.py` | `test.py`, `test_labelling.py` |
+| `VPRef_Vaihingen_v2`, `VPRef_Vaihingen_v2h`, `VPRef_Potsdam_v2` | `train_data2.py` | `test_data2.py` |
 
-For the v2 datasets, select `--dataset VaiRef` or `--dataset PotsRef` and
-check the dataset paths and experiment settings in the loaders and entrypoints;
-some still contain paths to the older `VaihingenRef` / `PotsdamRef` directories.
+For the phrase-file datasets (`VPRef_VaihingenRef` / `VPRef_PotsdamRef`), select
+`--dataset VaiRef` or `--dataset PotsRef` and update the paths and experiment
+settings in the legacy loaders and entrypoints; some still point to the older
+`VaihingenRef` / `PotsdamRef` directories.
 The commands below describe the VPRef JSONL workflow using
 `train_data2.py` and `test_data2.py`.
 
@@ -82,11 +83,14 @@ Set both `--data-dir` and `--domain` when selecting a package:
 
 | Package | Domain |
 | --- | --- |
-| `VPRef_Vaihingen_v07` / `VPRef_Vaihingen_v08` | `Vaihingen` |
-| `VPRef_Potsdam_v08` | `Potsdam` |
+| `VPRef_Vaihingen_v2` / `VPRef_Vaihingen_v2h` | `Vaihingen` |
+| `VPRef_Potsdam_v2` | `Potsdam` |
 
-The default package is `DatasetMMF/VPRef_Vaihingen_v08` alongside the
-`Referring_Segmentation` directory. ETRIS, DETRIS and CRIS currently support
+These are directory renames: `VPRef_Vaihingen_v2` and `VPRef_Potsdam_v2` retain
+the v0.8 manifests, while `VPRef_Vaihingen_v2h` retains the v0.7 manifests.
+The shared CLI default still points to the pre-rename Vaihingen directory;
+always pass `--data-dir` explicitly using the current package name.
+ETRIS, DETRIS and CRIS currently support
 VPRef only. Swin/BERT training also has loaders for `rrsisd`, `RefSegRS`,
 `VaiRef` and `PotsRef`; check the paths in their `dataset/` modules.
 `test_data2.py` evaluates VPRef packages only.
@@ -113,7 +117,7 @@ Single GPU (explicitly training for 50 epochs):
 ```bash
 CUDA_VISIBLE_DEVICES=0 python train_data2.py \
   --model lavt_one --batch-size 8 --epochs 50 \
-  --data-dir /path/to/VPRef_Vaihingen_v08 --domain Vaihingen
+  --data-dir /path/to/VPRef_Vaihingen_v2 --domain Vaihingen
 ```
 
 Two GPUs with DDP; `--batch-size` is **per GPU**:
@@ -121,7 +125,7 @@ Two GPUs with DDP; `--batch-size` is **per GPU**:
 ```bash
 CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2.py \
   --model cris --cris-backbone RN50 --batch-size 4 \
-  --data-dir /path/to/VPRef_Vaihingen_v08 --domain Vaihingen
+  --data-dir /path/to/VPRef_Vaihingen_v2 --domain Vaihingen
 ```
 
 Replace `--model` and its architecture option to train another model. For
@@ -145,7 +149,7 @@ settings; `--epochs` is the total target epoch count:
 
 ```bash
 python train_data2.py --model cris --cris-backbone RN50 --batch-size 4 \
-  --data-dir /path/to/VPRef_Vaihingen_v08 --domain Vaihingen \
+  --data-dir /path/to/VPRef_Vaihingen_v2 --domain Vaihingen \
   --resume checkpoints/RUN/model_last.pth --epochs 60
 ```
 
@@ -159,7 +163,7 @@ Evaluate any of the six models by passing its training run directory:
 ```bash
 CUDA_VISIBLE_DEVICES=0 python test_data2.py \
   --path checkpoints/RUN --split test --batch-size 4 \
-  --data-dir /path/to/VPRef_Vaihingen_v08 --domain Vaihingen
+  --data-dir /path/to/VPRef_Vaihingen_v2 --domain Vaihingen
 ```
 
 To evaluate the same checkpoint on Potsdam:
@@ -167,7 +171,7 @@ To evaluate the same checkpoint on Potsdam:
 ```bash
 CUDA_VISIBLE_DEVICES=0 python test_data2.py \
   --path checkpoints/RUN --split test --batch-size 4 \
-  --data-dir /path/to/VPRef_Potsdam_v08 --domain Potsdam \
+  --data-dir /path/to/VPRef_Potsdam_v2 --domain Potsdam \
   --no-save-predictions
 ```
 

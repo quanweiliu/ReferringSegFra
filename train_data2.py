@@ -2,24 +2,23 @@
 
 Examples (run in ReferringSegFra):
   单卡训练
-  CUDA_VISIBLE_DEVICES=0 python train_data2_extent.py --model lavt_one --batch-size 16
-  CUDA_VISIBLE_DEVICES=1 python train_data2_extent.py --model lavt_one --batch-size 8
-  CUDA_VISIBLE_DEVICES=1 python train_data2_extent.py --model etris --batch-size 16 --epochs 50 --etris-backbone RN50 --etris-lr 1e-4 --etris-lr-multi 1
-  CUDA_VISIBLE_DEVICES=1 python train_data2_extent.py --model etris --batch-size 16 --epochs 50 --etris-backbone ViT-B-16 --etris-lr 1e-4 --etris-lr-multi 10
-  CUDA_VISIBLE_DEVICES=1 python train_data2_extent.py --model detris --detris-variant base --batch-size 16
-  CUDA_VISIBLE_DEVICES=1 python train_data2_extent.py --model cris --cris-backbone RN50 --batch-size 4
+  CUDA_VISIBLE_DEVICES=0 python train_data2.py --model lavt_one --batch-size 16
+  CUDA_VISIBLE_DEVICES=1 python train_data2.py --model etris --batch-size 16 --epochs 50 --etris-backbone RN50 --etris-lr 1e-4 --etris-lr-multi 1
+  CUDA_VISIBLE_DEVICES=1 python train_data2.py --model etris --batch-size 16 --epochs 50 --etris-backbone ViT-B-16 --etris-lr 1e-4 --etris-lr-multi 10
+  CUDA_VISIBLE_DEVICES=1 python train_data2.py --model detris --detris-variant base --batch-size 16
+  CUDA_VISIBLE_DEVICES=1 python train_data2.py --model cris --cris-backbone RN50 --batch-size 4
 
   多卡训练加 --standalone 自动分配本机空闲端口和任务标识
-  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2_extent.py --model rrsis_one --batch-size 8
-  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2_extent.py --model etris --batch-size 8 --epochs 50 --etris-backbone RN50 --etris-lr 1e-4 --etris-lr-multi 10
-  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2_extent.py --model etris --batch-size 16 --epochs 50 --etris-backbone ViT-B-16 --etris-lr 1e-4 --etris-lr-multi 10
-  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2_extent.py --model detris --detris-variant base --batch-size 8
-  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2_extent.py --model detris --detris-variant base --batch-size 16
-  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2_extent.py --model cris --cris-backbone RN50 --batch-size 4
+  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2.py --model rrsis_one --batch-size 8
+  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2.py --model etris --batch-size 8 --epochs 50 --etris-backbone RN50 --etris-lr 1e-4 --etris-lr-multi 10
+  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2.py --model etris --batch-size 16 --epochs 50 --etris-backbone ViT-B-16 --etris-lr 1e-4 --etris-lr-multi 10
+  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2.py --model detris --detris-variant base --batch-size 8
+  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2.py --model detris --detris-variant base --batch-size 16
+  CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc_per_node=2 train_data2.py --model cris --cris-backbone RN50 --batch-size 4
 
 
   继续训练第 20 个 epoch
-  python train_data2_extent.py --model rmsin --resume model_last.pth --epochs 20
+  python train_data2.py --model rmsin --resume model_last.pth --epochs 20
 """
 import datetime
 import importlib

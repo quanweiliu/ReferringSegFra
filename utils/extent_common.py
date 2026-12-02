@@ -105,9 +105,9 @@ def build_config_parser():
             parser.legacy_model_defaults[action.dest] = action.default
             action.default = argparse.SUPPRESS
     parser.set_defaults(
-        dataset="vpref_v08",
+        dataset="vpref_v2",
         model="lavt_one",
-        refer_data_root=str(ROOT.parents[1] / "DatasetMMF/VPRef_Vaihingen_v08"),
+        refer_data_root=str(ROOT.parents[1] / "DatasetMMF/VPRef_Vaihingen_v2"),
         ck_bert=str(ROOT / "pretrained_weights/bert-base-uncased"),
         bert_tokenizer=str(ROOT / "pretrained_weights/bert-base-uncased"),
         pretrained_swin_weights=str(ROOT / "pretrained_weights/swin/swin_base_patch4_window12_384_22k.pth"),
